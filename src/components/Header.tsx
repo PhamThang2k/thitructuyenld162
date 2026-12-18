@@ -6,30 +6,25 @@
 import React, { useState, useEffect } from 'react';
 import { 
   Clock, 
-  Database, 
   HelpCircle, 
   FileCheck2, 
   ShieldCheck, 
   ExternalLink
 } from 'lucide-react';
 import { CONTEST_CONFIG } from '../data/mockData';
-import { getGasWebAppUrl } from '../services/gasApi';
 
 interface HeaderProps {
   currentTab: 'exam' | 'history';
   onSelectTab: (tab: 'exam' | 'history') => void;
-  onOpenGasModal: () => void;
   isExamInProgress: boolean;
 }
 
 export const Header: React.FC<HeaderProps> = ({
   currentTab,
   onSelectTab,
-  onOpenGasModal,
   isExamInProgress
 }) => {
   const [currentDateTime, setCurrentDateTime] = useState<string>('');
-  const [hasGasUrl, setHasGasUrl] = useState<boolean>(false);
 
   useEffect(() => {
     const updateTime = () => {
@@ -50,9 +45,7 @@ export const Header: React.FC<HeaderProps> = ({
     return () => clearInterval(timer);
   }, []);
 
-  useEffect(() => {
-    setHasGasUrl(Boolean(getGasWebAppUrl()));
-  }, []);
+
 
   return (
     <header className="w-full bg-[#0B2545] text-white shadow-xl border-b-4 border-[#D4AF37]">
@@ -109,28 +102,19 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
         </div>
 
-        {/* Quick Actions & GAS Sync Badge */}
-        <div className="flex items-center gap-2.5 flex-wrap justify-center">
-          <button
-            onClick={onOpenGasModal}
-            className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-bold transition-all border shadow-sm ${
-              hasGasUrl
-                ? 'bg-emerald-950/80 border-emerald-500/60 text-emerald-200 hover:bg-emerald-900'
-                : 'bg-amber-950/60 border-amber-500/60 text-amber-200 hover:bg-amber-900/80'
-            }`}
-            title="Quản lý kết nối Google Sheets qua GAS Web App"
-          >
-            <Database className="w-4 h-4 text-[#D4AF37]" />
-            <div className="text-left">
-              <div className="flex items-center gap-1.5">
-                <span>Google Sheet API</span>
-                <span className={`w-2 h-2 rounded-full ${hasGasUrl ? 'bg-emerald-400' : 'bg-amber-400'}`}></span>
-              </div>
-              <div className="text-[10px] opacity-80 font-normal">
-                {hasGasUrl ? 'Đã liên kết Sheet' : 'Dùng kho câu hỏi mẫu'}
-              </div>
+        {/* Right side military badge */}
+        <div className="hidden sm:flex items-center gap-3 bg-[#07192F]/80 border border-amber-400/40 px-4 py-2.5 rounded-xl shadow-inner">
+          <div className="text-right">
+            <div className="text-[10px] uppercase tracking-wider text-amber-400 font-extrabold">
+              TRUYỀN THỐNG LỮ ĐOÀN 162
             </div>
-          </button>
+            <div className="text-xs font-bold text-white italic">
+              "Sẵn sàng chiến đấu cao • Quyết chiến, quyết thắng"
+            </div>
+          </div>
+          <div className="w-8 h-8 rounded-full bg-amber-500/20 border border-amber-400/60 flex items-center justify-center text-amber-300 font-black text-xs shrink-0">
+            ★
+          </div>
         </div>
       </div>
 

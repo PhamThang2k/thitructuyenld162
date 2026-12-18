@@ -42,6 +42,22 @@ export default function App() {
 
   useEffect(() => {
     setGasUrlConfigured(Boolean(getGasWebAppUrl()));
+
+    // Phím tắt bí mật dành riêng cho Quản trị viên (Ctrl + Shift + S) để mở bảng cài đặt nếu cần
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.ctrlKey && e.shiftKey && (e.key === 'S' || e.key === 's')) {
+        e.preventDefault();
+        setIsGasModalOpen(prev => !prev);
+      }
+    };
+
+    // Kiểm tra URL nếu có tham số ?admin=gas
+    if (typeof window !== 'undefined' && window.location.search.includes('admin=gas')) {
+      setIsGasModalOpen(true);
+    }
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
   const currentWeek = WEEKS_DATA.find(w => w.id === selectedWeekId) || WEEKS_DATA[0];
@@ -116,7 +132,6 @@ export default function App() {
           }
           setCurrentTab(tab);
         }}
-        onOpenGasModal={() => setIsGasModalOpen(true)}
         isExamInProgress={examStatus === 'taking'}
       />
 
@@ -208,19 +223,12 @@ export default function App() {
               Khẩu hiệu: <strong className="text-amber-300">"{CONTEST_CONFIG.traditionMotto}"</strong>
             </p>
             <p className="text-slate-500 text-[11px]">
-              Tích hợp Google Sheets API qua Google Apps Script Web App (Bảo mật chấm điểm tại máy chủ).
+              Dữ liệu bài thi được đồng bộ tự động và bảo mật về hệ thống lưu trữ của Ban Quản trị.
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center gap-3">
-            <button
-              onClick={() => setIsGasModalOpen(true)}
-              className="px-3.5 py-1.5 rounded-lg bg-blue-900/80 hover:bg-blue-800 text-amber-300 font-bold border border-blue-700 transition-all cursor-pointer"
-            >
-              Xem hướng dẫn & Mã nguồn GAS
-            </button>
-            <span className="text-slate-500 hidden sm:inline">•</span>
-            <span className="text-slate-400 font-mono">Bản quyền © 2026</span>
+          <div className="flex items-center gap-3">
+            <span className="text-slate-400 font-mono">Bản quyền © 2026 Lữ đoàn 162 - Vùng 4 Hải quân</span>
           </div>
         </div>
       </footer>

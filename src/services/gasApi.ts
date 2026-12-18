@@ -9,8 +9,15 @@ import { MOCK_QUESTIONS, MOCK_LEADERBOARD, WEEKS_DATA } from '../data/mockData';
 const GAS_URL_STORAGE_KEY = 'ld162_gas_webapp_url';
 const LOCAL_RESULTS_KEY = 'ld162_local_submissions';
 
+/**
+ * URL Google Apps Script Web App được gắn ngầm trực tiếp vào hệ thống.
+ * Khi dán URL vào đây, hệ thống tự động ghi toàn bộ dữ liệu bài thi về Google Sheet
+ * mà hoàn toàn không cần hiển thị bất kỳ nút cài đặt hay thông tin kỹ thuật nào trên web.
+ */
+export const DEFAULT_GAS_URL = '';
+
 export function getGasWebAppUrl(): string {
-  return localStorage.getItem(GAS_URL_STORAGE_KEY) || localStorage.getItem('baocaovien_gas_webapp_url') || '';
+  return DEFAULT_GAS_URL || localStorage.getItem(GAS_URL_STORAGE_KEY) || localStorage.getItem('baocaovien_gas_webapp_url') || '';
 }
 
 export function setGasWebAppUrl(url: string): void {
